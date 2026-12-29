@@ -91,19 +91,13 @@ def rebuild_home(pending=None):
     newest = sorted(pages, key=lambda p: int(p.name[3:]), reverse=True)[:3]
     if len(newest) < 3: sys.exit("home row needs at least three note pages")
     cards = []; nums = []
-    for i, p in enumerate(newest):
+    for p in newest:
         page = pages[p] if pages[p] is not None else (p/"index.html").read_text()
-        title, dek, date_long = home_fields(page, p/"index.html")
+        title, _, date_long = home_fields(page, p/"index.html")
         try: iso = datetime.datetime.strptime(date_long, "%B %d, %Y").date().isoformat()
         except ValueError: sys.exit(f"{p.relative_to(SITE)}/index.html: invalid long date {date_long!r}")
         no = int(p.name[3:]); nums.append(f"NO. {no:02d}")
-        style = f' style="--i:{i}"' if i else ""
-        cover = ("", " hm-cover--lemon", " hm-cover--paper")[i]
-        cards.append(f'          <a class="hm-card reveal" href="/notes/{p.name}/"{style}>\n'
-                     f'            <div class="hm-cover{cover}"><div class="hm-cover__top"><span>Notes from the Field</span><b>NO. {no:02d}</b></div><strong>{title}</strong></div>\n'
-                     f'            <time datetime="{iso}">{date_long}</time>\n'
-                     f'            <p>{dek}</p>\n'
-                     '          </a>\n')
+        cards.append(f'          <a class="hm-card" href="/notes/{p.name}/"><span class="micro">No. {no:02d} &nbsp; / &nbsp; <time datetime="{iso}">{date_long}</time></span><strong>{title}</strong></a>\n')
     block = '<div class="hm-cards">\n' + "".join(cards) + '        </div>'
     return (h[:s+start] + block + h[s+end:]).encode("utf-8"), ", ".join(nums)
 
@@ -171,7 +165,7 @@ def main():
     h = h.replace(f"No. {prev:02d}", f"No. {no:02d}").replace(f"NO. {prev:02d}</span>", f"NO. {no:02d}</span>")
     h = h.replace(p_kick, kicker_html).replace(p_date, date_long).replace(p_read, f"{mins} min read")
     h = card_meta(h, no, k["title"])
-    body = "\n".join(('      <p class="first reveal">' if i == 0 else '      <p>') + E(p) + "</p>" for i, p in enumerate(k["paras"]))
+    body = "\n".join(('      <p class="first">' if i == 0 else '      <p>') + E(p) + "</p>" for i, p in enumerate(k["paras"]))
     h = re.sub(r'(<article class="article-body">\n).*?(\n    </article>)', lambda m: m.group(1)+body+m.group(2), h, flags=re.S)
     s = '      <p>Sources, so you can check my numbers:</p>\n' + "\n".join(f'      <p><a href="{u}">{E(n)}</a></p>' for n, u in k["srcs"]) + f'\n      <p>{E(k["checked"])}</p>'
     if a.linkedin: s += f'\n      <p>Also on <a href="{a.linkedin}">LinkedIn</a>.</p>'
@@ -185,14 +179,12 @@ def main():
     # index
     idx = SITE/"notes/index.html"; ix = idx.read_text()
     if f"/notes/no-{no:02d}/" in ix: sys.exit("index already has this note")
-    card = ('          <li class="card card--feature reveal" style="--i:0">\n'
+    card = ('          <li class="card">\n'
             f'            <div class="card__meta"><span>NO. {no:02d}</span><span class="status">{date_long}</span></div>\n'
-            f'            <h2><a class="note-title" href="/notes/no-{no:02d}/">{E(k["title"])}</a></h2>\n'
+            f'            <h2><a href="/notes/no-{no:02d}/">{E(k["title"])}</a></h2>\n'
             f'            <p>{E(dek)}</p>\n'
-            f'            <p class="ev"><a class="link" href="/notes/no-{no:02d}/">Read NO. {no:02d}</a></p>\n          </li>\n')
-    ix = ix.replace('<li class="card card--feature reveal"', '<li class="card reveal"', 1)
-    ix = ix.replace('<ul class="grid grid--3">\n', '<ul class="grid grid--3">\n' + card, 1)
-    c = iter(range(10**6)); ix = re.sub(r'style="--i:\d+"', lambda m: f'style="--i:{next(c)}"', ix)
+            f'            <p class="ev"><a href="/notes/no-{no:02d}/">Read NO. {no:02d}</a></p>\n          </li>\n')
+    ix = ix.replace('<ul class="list">\n', '<ul class="list">\n' + card, 1)
     # sitemap
     sm = SITE/"sitemap.xml"; x = sm.read_text()
     x = re.sub(rf'(<loc>https://matthewvisher.com/notes/no-{prev:02d}/</loc><lastmod>)[\d-]+(</lastmod></url>\n)',

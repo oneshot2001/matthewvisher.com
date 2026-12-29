@@ -1,6 +1,6 @@
 var copyStatus = document.getElementById('copy-status');
 function copied(b) {
-  b.innerHTML = '<span class="tick" aria-hidden="true"></span>Copied';
+  b.textContent = 'Copied';
   copyStatus.textContent = 'Email copied';
   setTimeout(function () { b.textContent = 'Copy'; copyStatus.textContent = ''; }, 1500);
 }

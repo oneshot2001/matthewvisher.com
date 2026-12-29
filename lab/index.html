@@ -18,16 +18,9 @@
   <meta name="twitter:title" content="Lab · Matthew Visher" />
   <meta name="twitter:description" content="Working tools for physical security: onvif-mcp, Agent Action Receipts, EdgeProof, camspec, Commissioning Walk." />
   <meta name="twitter:image" content="https://matthewvisher.com/assets/og/og-home.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=JetBrains+Mono:wght@400;500&display=swap" />
   <link rel="icon" type="image/svg+xml" href="/assets/img/mark.svg" />
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261021a" />
-  <link rel="stylesheet" href="/assets/css/lab.css?v=20260929a" />
-  <link rel="stylesheet" href="/assets/css/motion.css?v=20260929a" />
-  <link rel="stylesheet" href="/assets/css/pages.css?v=20261021a" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261229a" />
   <script defer data-domain="matthewvisher.com" src="https://plausible.io/js/script.js"></script>
-  <script src="/assets/js/motion.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,176 +38,79 @@
   }
   </script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-nav">
-    <div class="site-nav__inner">
-      <a class="site-nav__name" href="/"><svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="7" fill="currentColor"/><circle class="mark__dot" cx="13" cy="16.6" r="4.6"/></svg><span>Matthew Visher</span></a>
-      <nav class="site-nav__links" aria-label="Site">
-        <a href="/lab/" aria-current="page">Lab</a>
-        <a href="/notes/">Notes</a>
-        <a href="/about/">About</a>
-        <a href="https://github.com/oneshot2001">GitHub</a>
-      </nav>
-      <a class="btn btn--nav" href="/contact/">Get in touch</a>
-      <details class="site-nav__menu">
-        <summary>Menu</summary>
-        <nav aria-label="Site">
-          <a href="/lab/" aria-current="page">Lab</a>
-          <a href="/notes/">Notes</a>
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
-          <a href="https://github.com/oneshot2001">GitHub</a>
-          <a href="https://www.linkedin.com/in/matthew-visher-6b4692a8/">LinkedIn</a>
-        </nav>
-      </details>
-    </div>
+    <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="16" cy="16" r="7" fill="currentColor"/><circle cx="24" cy="8" r="4" fill="var(--lemon)"/></svg>Matthew Visher</a>
+    <nav aria-label="Site"><a href="/lab/" aria-current="page">Lab</a><a href="/notes/">Notes</a><a href="/about/">About</a><a href="/Matthew-Visher-Resume.pdf">Résumé</a><a href="/contact/">Contact</a></nav>
   </header>
 
   <main id="main">
+    <div class="head">
+      <h1>Lab</h1>
+      <p class="lead">Tools built against real problems from the field. Each one exists because something I needed didn't.</p>
+    </div>
 
-    <section class="tile tile--light pg-head">
-      <div class="tile__inner pg-wrap">
-        <h1>Lab</h1>
-        <p class="pg-lead">Tools built against real problems from the field. Each one exists because something I needed didn't.</p>
-      </div>
+    <section class="sec sec--list">
+      <ul class="list">
+        <li class="card">
+          <div class="card__meta"><span>01 / Product</span><span>In development</span><span>Updated Dec 2026</span></div>
+          <h2><a href="/lab/edgeproof/">EdgeProof</a></h2>
+          <p>Video evidence is only as good as its provenance. EdgeProof checks the signatures AXIS cameras put on video at the edge, so footage can prove it hasn't been altered between the lens and the courtroom.</p>
+          <p class="aud">For agencies and integrators who need footage that survives challenge.</p>
+          <p class="ev">Built on the MIT-licensed signed video framework. Private for now.</p>
+        </li>
+        <li class="card">
+          <div class="card__meta"><span>02 / Open-source spec + tool</span><span>v0.4.3</span><span>Updated Dec 2026</span></div>
+          <h2><a href="/lab/aar/">Agent Action Receipts</a></h2>
+          <p>When an AI agent acts on your systems, there's no evidence trail you could hand to an auditor. AAR is a spec and tooling for signed, replayable receipts of agent actions. Chain-of-custody thinking, applied to agents.</p>
+          <p class="aud">For teams running agents anywhere "trust the logs" isn't good enough.</p>
+          <p class="ev"><a href="https://github.com/oneshot2001/aar">GitHub</a></p>
+        </li>
+        <li class="card">
+          <div class="card__meta"><span>03 / Open-source tool</span><span>v0.1.0, experimental</span><span>Updated Dec 2026</span></div>
+          <h2><a href="/lab/onvif-mcp/">onvif-mcp</a></h2>
+          <p>AI agents can't talk to security cameras. ONVIF is the industry standard, and it's a swamp of SOAP, profiles, and vendor quirks. onvif-mcp is an MCP server that gives an agent a working camera interface: snapshots, PTZ, config drift checks, commissioning. Every call, allowed or denied, leaves a signed receipt.</p>
+          <p class="aud">For anyone wiring agents into camera infrastructure.</p>
+          <p class="ev"><a href="https://github.com/oneshot2001/onvif-mcp">GitHub</a> &middot; Posted to Hacker News, Aug 2026</p>
+        </li>
+        <li class="card">
+          <div class="card__meta"><span>04 / Prototype</span><span>Beta</span><span>Updated Dec 2026</span></div>
+          <h2><a href="/lab/camspec/">camspec</a></h2>
+          <p>Camera installs get signed off on "it shows a picture." camspec turns the spec into code: a YAML desired state, a read-only plan, an approved and verified apply, and a PASS/FAIL handoff someone can sign.</p>
+          <p class="aud">For installers and the people who inherit their work.</p>
+          <p class="ev">Ships inside <a href="https://github.com/oneshot2001/onvif-mcp">onvif-mcp</a>. PDF report renderer live.</p>
+        </li>
+        <li class="card">
+          <div class="card__meta"><span>05 / Experiment</span><span>Measuring</span><span>Updated Aug 2026</span></div>
+          <h2><a href="/lab/commissioning-walk/">Commissioning Walk</a></h2>
+          <p>Wireless camera links fail in ways a laptop speed test doesn't catch. This experiment measures what a camera actually needs to hold a stream, day and night, and turns it into installer pass/fail thresholds.</p>
+          <p class="aud">For installers certifying wireless camera links.</p>
+          <p class="ev">Thresholds v0.1 measured and frozen, including night and IR conditions.</p>
+        </li>
+        <li class="card">
+          <div class="card__meta"><span>06 / Experiment</span><span>Live</span><span>Updated Oct 2026</span></div>
+          <h2><a href="/lab/window/">The Window</a></h2>
+          <p>Move your head and the screen turns into a window. The page locks itself before the camera opens and shows you how to check the lock. Then the lock caught the tracker phoning home.</p>
+          <p class="aud">For anyone asked to turn on a camera for a website.</p>
+          <p class="ev">Runs in your browser. Try it with your own camera.</p>
+        </li>
+        <li class="card">
+          <div class="card__meta"><span>07 / Experiment</span><span>Live</span><span>Updated Oct 2026</span></div>
+          <h2><a href="/lab/wrong-car/">72 Visible, Wrong Car</a></h2>
+          <p>An AI point tracker follows a blue SUV on my street, loses it behind the trees and finds it again in a gap. Then it marks all 72 points visible, with 68 of them on a red car going the other way. Turn the dial and watch it happen.</p>
+          <p class="aud">For anyone who puts a tracked vehicle path in a report.</p>
+          <p class="ev">My own camera, Oct 2. The code that draws the page is printed on it.</p>
+        </li>
+      </ul>
     </section>
-
-    <section class="tile tile--parchment pg-index">
-      <div class="tile__inner pg-wrap">
-        <ul class="grid">
-
-          <li class="card card--feature reveal" style="--i:0">
-            <div>
-              <div class="card__meta">
-                <span>Open-source tool</span><span class="status"><span class="tick" aria-hidden="true"></span>Active</span><span>Updated Oct 2026</span>
-              </div>
-              <h2><a class="link" href="/lab/onvif-mcp/">onvif-mcp</a></h2>
-              <p>AI agents can't talk to security cameras. ONVIF is the industry standard, and it's a swamp of SOAP, profiles, and vendor quirks. onvif-mcp is an MCP server that gives an agent a working camera interface: snapshots, PTZ, config drift checks, commissioning. Every call, allowed or denied, leaves a signed receipt.</p>
-              <p class="aud">For anyone wiring agents into camera infrastructure.</p>
-              <p class="ev"><a class="link" href="https://github.com/oneshot2001/onvif-mcp">GitHub</a> &middot; Posted to Hacker News, Aug 2026</p>
-            </div>
-<pre class="specimen" role="figure" aria-label="onvif-mcp denied-call receipt, seq 223">{
-  "seq":       223,
-  "ts":        "2026-09-18T21:40:36.626Z",
-  "principal": {"role": "agent", "id": "claude-main"},
-  "action":    {"tool": "ptz_move",
-                "params": {"camera": "q6358", "pan": 90}},
-  "decision":  <b class="no">"deny"</b>,
-  "detail":    "step exceeds policy maxStep 30°",
-  "prev":      "a2155062…bb68b",
-  "sig":       "4WpvGtYq…R77Bw=="
-}</pre>
-          </li>
-
-          <li class="card reveal" style="--i:1">
-            <div class="card__meta">
-              <span>Open-source spec + tool</span><span class="status"><span class="tick" aria-hidden="true"></span>Active</span><span>Updated Oct 2026</span>
-            </div>
-            <h2><a class="link" href="/lab/aar/">Agent Action Receipts</a></h2>
-            <p>When an AI agent acts on your systems, there's no evidence trail you could hand to an auditor. AAR is a spec and tooling for signed, replayable receipts of agent actions. Chain-of-custody thinking, applied to agents.</p>
-            <p class="aud">For teams running agents anywhere "trust the logs" isn't good enough.</p>
-            <p class="ev"><a class="link" href="https://github.com/oneshot2001/aar">GitHub</a></p>
-          </li>
-
-          <li class="card reveal" style="--i:2">
-            <div class="card__meta">
-              <span>Product</span><span class="status"><span class="tick" aria-hidden="true"></span>In development</span><span>Updated Oct 2026</span>
-            </div>
-            <h2><a class="link" href="/lab/edgeproof/">EdgeProof</a></h2>
-            <p>Video evidence is only as good as its provenance. EdgeProof checks the signatures AXIS cameras put on video at the edge, so footage can prove it hasn&#x27;t been altered between the lens and the courtroom. In development.</p>
-            <p class="aud">For agencies and integrators who need footage that survives challenge.</p>
-            <p class="ev">Built on the MIT-licensed signed video framework. Private for now.</p>
-          </li>
-
-          <li class="card reveal" style="--i:3">
-            <div class="card__meta">
-              <span>Prototype</span><span class="status"><span class="tick" aria-hidden="true"></span>Beta</span><span>Updated Oct 2026</span>
-            </div>
-            <h2><a class="link" href="/lab/camspec/">camspec</a></h2>
-            <p>Camera installs get signed off on "it shows a picture." camspec turns the spec into code: a YAML desired state, a read-only plan, an approved and verified apply, and a PASS/FAIL handoff someone can sign.</p>
-            <p class="aud">For installers and the people who inherit their work.</p>
-            <p class="ev">Ships inside <a class="link" href="https://github.com/oneshot2001/onvif-mcp">onvif-mcp</a>. PDF report renderer live.</p>
-          </li>
-
-          <li class="card reveal" style="--i:4">
-            <div class="card__meta">
-              <span>Experiment</span><span class="status"><span class="tick" aria-hidden="true"></span>Measuring</span><span>Updated Oct 2026</span>
-            </div>
-            <h2><a class="link" href="/lab/commissioning-walk/">Commissioning Walk</a></h2>
-            <p>Wireless camera links fail in ways a laptop speed test doesn't catch. This experiment measures what a camera actually needs to hold a stream, day and night, and turns it into installer pass/fail thresholds.</p>
-            <p class="aud">For installers certifying wireless camera links.</p>
-            <p class="ev">Thresholds v0.1 measured and frozen, including night and IR conditions.</p>
-          </li>
-
-          <li class="card reveal" style="--i:5">
-            <div class="card__meta">
-              <span>Experiment</span><span class="status"><span class="tick" aria-hidden="true"></span>Live</span><span>Updated Oct 2026</span>
-            </div>
-            <h2><a class="link" href="/lab/window/">The Window</a></h2>
-            <p>Move your head and the screen turns into a window. The page locks itself before the camera opens and shows you how to check the lock. Then the lock caught the tracker phoning home.</p>
-            <p class="aud">For anyone asked to turn on a camera for a website.</p>
-            <p class="ev">Runs in your browser. Try it with your own camera.</p>
-          </li>
-
-          <li class="card reveal" style="--i:6">
-            <div class="card__meta">
-              <span>Experiment</span><span class="status"><span class="tick" aria-hidden="true"></span>Live</span><span>Updated Oct 2026</span>
-            </div>
-            <h2><a class="link" href="/lab/wrong-car/">72 Visible, Wrong Car</a></h2>
-            <p>An AI point tracker follows a blue SUV on my street, loses it behind the trees and finds it again in a gap. Then it marks all 72 points visible, with 68 of them on a red car going the other way. Turn the dial and watch it happen.</p>
-            <p class="aud">For anyone who puts a tracked vehicle path in a report.</p>
-            <p class="ev">My own camera, Oct 2. The code that draws the page is printed on it.</p>
-          </li>
-
-        </ul>
-      </div>
-    </section>
-
-    <section class="tile reveal tile--dark-3">
-      <div class="tile__inner">
-        <h2 class="t-display">Building something adjacent?</h2>
-        <p class="t-lead stack-lead">Open-source collaboration and standards work are the reasons this page exists.</p>
-        <div class="actions">
-          <a class="btn btn--primary" href="/contact/">Get in touch</a>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <footer class="footer">
-    <div class="footer__inner">
-      <div class="footer__cols">
-        <div>
-          <p class="footer__h">Work</p>
-          <ul>
-            <li><a href="/lab/">Lab</a></li>
-            <li><a href="https://github.com/oneshot2001/onvif-mcp">onvif-mcp</a></li>
-            <li><a href="https://github.com/oneshot2001/aar">Agent Action Receipts</a></li>
-            <li><a href="/lab/edgeproof/">EdgeProof</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="footer__h">Writing</p>
-          <ul>
-            <li><a href="/notes/">Notes from the Field</a></li>
-            <li><a href="/about/">About</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="footer__h">Elsewhere</p>
-          <ul>
-            <li><a href="/contact/">Contact</a></li>
-            <li><a href="https://www.linkedin.com/in/matthew-visher-6b4692a8/">LinkedIn</a></li>
-            <li><a href="https://github.com/oneshot2001">GitHub</a></li>
-            <li><a href="https://x.com/MatthewVisher">X</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="footer__legal">© 2026 Matthew Visher. Views and projects are my own and do not represent my employer.</p>
-    </div>
+  <footer class="foot">
+    <div class="foot__top"><a class="foot__cta" href="/contact/">Get in touch</a><a href="#top">Back to top ↑</a></div>
+    <nav class="foot__links" aria-label="Elsewhere"><a href="https://github.com/oneshot2001">GitHub</a><a href="https://www.linkedin.com/in/matthew-visher-6b4692a8/">LinkedIn</a><a href="https://x.com/MatthewVisher">X</a><a href="mailto:hello@matthewvisher.com">Email</a></nav>
+    <p class="foot__legal">© 2026 Matthew Visher. Views and projects are my own and do not represent my employer.</p>
   </footer>
 </body>
 </html>

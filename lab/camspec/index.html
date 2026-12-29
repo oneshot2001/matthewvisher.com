@@ -18,16 +18,9 @@
   <meta name="twitter:title" content="camspec · Lab · Matthew Visher" />
   <meta name="twitter:description" content="Camera commissioning as code: a YAML spec, a read-only plan, an approved and verified apply, and a PASS/FAIL handoff PDF. Ships inside onvif-mcp; live-verified on AXIS hardware." />
   <meta name="twitter:image" content="https://matthewvisher.com/assets/og/og-home.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=JetBrains+Mono:wght@400;500&display=swap" />
   <link rel="icon" type="image/svg+xml" href="/assets/img/mark.svg" />
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261021a" />
-  <link rel="stylesheet" href="/assets/css/article.css?v=20260903c" />
-  <link rel="stylesheet" href="/assets/css/lab.css?v=20260929a" />
-  <link rel="stylesheet" href="/assets/css/motion.css?v=20260929a" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261229a" />
   <script defer data-domain="matthewvisher.com" src="https://plausible.io/js/script.js"></script>
-  <script src="/assets/js/motion.js" defer></script>
   <script type="application/ld+json">
   {
       "@context": "https://schema.org",
@@ -41,73 +34,53 @@
   }
   </script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-nav">
-    <div class="site-nav__inner">
-      <a class="site-nav__name" href="/"><svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="7" fill="currentColor"/><circle class="mark__dot" cx="13" cy="16.6" r="4.6"/></svg><span>Matthew Visher</span></a>
-      <nav class="site-nav__links" aria-label="Site">
-        <a href="/lab/" aria-current="page">Lab</a>
-        <a href="/notes/">Notes</a>
-        <a href="/about/">About</a>
-        <a href="https://github.com/oneshot2001">GitHub</a>
-      </nav>
-      <a class="btn btn--nav" href="/contact/">Get in touch</a>
-      <details class="site-nav__menu">
-        <summary>Menu</summary>
-        <nav aria-label="Site">
-          <a href="/lab/" aria-current="page">Lab</a>
-          <a href="/notes/">Notes</a>
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
-          <a href="https://github.com/oneshot2001">GitHub</a>
-          <a href="https://www.linkedin.com/in/matthew-visher-6b4692a8/">LinkedIn</a>
-        </nav>
-      </details>
-    </div>
+    <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="16" cy="16" r="7" fill="currentColor"/><circle cx="24" cy="8" r="4" fill="var(--lemon)"/></svg>Matthew Visher</a>
+    <nav aria-label="Site"><a href="/lab/" aria-current="true">Lab</a><a href="/notes/">Notes</a><a href="/about/">About</a><a href="/Matthew-Visher-Resume.pdf">Résumé</a><a href="/contact/">Contact</a></nav>
   </header>
 
   <main id="main">
-    <div class="article-masthead">
-      <div class="am-row"><span><span class="am-dot"></span>LAB · CAMSPEC</span><span class="am-no">04 / 06</span></div>
-      <div class="am-rule-thick"></div><div class="am-rule-hair"></div>
-    </div>
-    <a class="article-back" href="/lab/">&larr; Lab</a>
-
-    <header class="article-head reveal">
+    <header class="article-head">
+      <div class="am-row"><a href="/lab/">← Lab</a><span class="am-no">04 / 07</span></div>
       <p class="article-kicker">Prototype · Commissioning as code</p>
       <h1 class="article-title">camspec</h1>
       <p class="article-dek">A camera spec you can diff, a plan you can read, an apply that can fail, and a handoff someone can sign.</p>
       <dl class="lab-meta">
         <div><dt>Type</dt><dd>Prototype</dd></div>
-        <div><dt>Status</dt><dd><span class="status"><span class="tick" aria-hidden="true"></span>Beta</span> · Phases 1+2 live-verified Aug 29 to 30</dd></div>
-        <div><dt>Updated</dt><dd>Aug 2026</dd></div>
+        <div><dt>Status</dt><dd><span class="status">Beta</span> · live-verified Aug 29 to 30, presets again Dec 6</dd></div>
+        <div><dt>Updated</dt><dd>Dec 2026</dd></div>
         <div><dt>Repo</dt><dd><a href="https://github.com/oneshot2001/onvif-mcp/blob/main/docs/commission-packet.md">onvif-mcp · docs/commission-packet.md</a></dd></div>
         <div><dt>License</dt><dd>MIT</dd></div>
       </dl>
+      <nav class="quick" aria-label="All projects"><a href="/lab/edgeproof/">EdgeProof</a><a href="/lab/aar/">Agent Action Receipts</a><a href="/lab/onvif-mcp/">onvif-mcp</a><a href="/lab/camspec/" aria-current="page">camspec</a><a href="/lab/commissioning-walk/">Commissioning Walk</a><a href="/lab/window/">The Window</a><a href="/lab/wrong-car/">72 Visible, Wrong Car</a></nav>
     </header>
 
     <article class="article-body">
       <h2>The problem in the field</h2>
-      <p class="first reveal">Every site's spec is prose plus a PDF plus a Teams thread. The installer reads what they can, sets what they remember, and the sign-off is "it shows a picture." Six months later somebody inherits the site and has no way to know what the cameras were supposed to be set to, let alone whether they still are.</p>
+      <p class="first">Every site's spec is prose plus a PDF plus a Teams thread. The installer reads what they can, sets what they remember, and the sign-off is "it shows a picture." Six months later somebody inherits the site and has no way to know what the cameras were supposed to be set to, let alone whether they still are.</p>
       <h2>Why the usual answers fail</h2>
       <p>Vendor config tools are per-camera UIs with a screenshot as the record. Bulk tools push settings and don't read them back, so a camera that answers 200 and quietly ignores you looks the same as one that complied. Nothing re-checks the site after the truck leaves, and nothing undoes a bad change.</p>
       <h2>What I built</h2>
-      <p>Commissioning as code. Desired state lives in specs/*.yaml. A read-only plan shows the live-to-desired diff. The apply runs only after explicit approval, checks its postconditions by reading the camera back, and rolls back if a postcondition fails. A later conformance check compares the site to the spec again. A model can write the spec and explain deviations in plain language; the apply itself is deterministic and does not involve a model.</p>
+      <p>Commissioning as code. Desired state lives in specs/*.yaml. A read-only plan shows the live-to-desired diff. The apply runs only after explicit approval, checks its postconditions by reading the camera back, and rolls parameters and analytics scenarios back if a postcondition fails. A later conformance check compares the site to the spec again. A model can write the spec and explain deviations in plain language; the apply itself is deterministic and does not involve a model.</p>
       <h2>How it works</h2>
-      <p>Phase 1 covers parameters and PTZ presets, with a JSON handoff and six acceptance tests, including a verify that fails when something changes out of band and a forced-fail rollback. It passed live on a Q6358. Phase 2 deploys AXIS Object Analytics scenarios with merge-by-name and readback, watches events over a TLS WebSocket, reads presets back, and rolls scenarios back on a failed apply. The walk test on August 30 saw one motion event inside a 60-second window on a P3285, and produced this:</p>
-<pre class="specimen" role="figure" aria-label="camspec handoff excerpt">handoff   lobby · AXIS P3285-LVE · 2026-08-30
-  plan       3 changes   2 params · 1 preset
-  apply      approved    postconditions 3/3
-  readback   preset "entry"            ok
-  event      motion, 1 in 60 s window  ok
-  rollback   not needed
-  output     handoff/lobby-20260830.json → .pdf
-  <b>PASS</b>     installer ________   owner ________</pre>
+      <p>Phase 1 covers parameters and PTZ presets, with a JSON handoff and six acceptance tests, including a verify that fails when something changes out of band and a forced-fail rollback. It passed live on a Q6358. Phase 2 deploys AXIS Object Analytics scenarios with merge-by-name and readback, watches events over a TLS WebSocket, reads presets back, and rolls scenarios back on a failed apply. The walk test on August 30 saw one motion event inside a 60-second window on a P3285. This is its handoff from the repo, trimmed:</p>
+<pre class="specimen" role="figure" aria-label="camspec handoff excerpt">handoff   camspec-handoff/0.1
+  spec       lab-aoa-p3285
+  camera     AXIS P3285-LVE · 12.7.61
+  finished   2026-08-30T13:33:24Z
+  plan       []
+  applied    lab-motion (motion)       deployed
+  readback   lab-motion                no differences
+  observed   lab-motion, 1 event in 60 s
+  rollback   null
+  receipts   137 to 139
+  <b>verify     passed</b></pre>
       <p>The JSON handoff is the source of truth. The PDF is rendered from it: a PASS or FAIL badge, the device block, the plan, what was applied, any verification failures, rollback status, and signature lines.</p>
       <h2>Where it stands</h2>
-      <p>Beta, AXIS only, one bench. The quirks it has already caught are the reason readback exists. A Q6358 on OS 12.9 returns 204 for setserverpresetname and never persists the name. A P3285 on OS 12.7 needs --anyauth on ACAP endpoints. The camera clock drifted 17 seconds without NTP, so events are stamped with host time. No integrator has trialed it, and the AXIS OS 13 preview has breaking changes I haven't absorbed yet.</p>
+      <p>Beta, AXIS only, one bench. The quirks it has already caught are the reason readback exists. A Q6358 on OS 12.9 answers 204 when you save a preset through ptz.cgi and saves nothing. Saving through ptzconfig.cgi works, but it stores wherever the head is at that moment. So since December camspec waits for the head to stop, saves, and compares the position the camera stored with the spec. A P3285 on OS 12.7 needs --anyauth on ACAP endpoints. The camera clock drifted 17 seconds without NTP, so events are stamped with host time. Since November 30 an approved apply also needs a confirmation form filled in with the camera&#x27;s id. The receipt records that the client confirmed, which isn&#x27;t proof that a person saw the form. Also new in December: a plan can replay recorded tracks through the analytics scenarios before anyone approves them. No integrator has trialed it, and the AXIS OS 13 preview has breaking changes I haven't absorbed yet.</p>
       <h2>What's next</h2>
       <p>Put it in front of installers. The kill criterion is written down: three integrators decline, or it cuts the checklist by less than 30 percent, and I stop. The wireless <a href="/lab/commissioning-walk/">Commissioning Walk</a> may end up living here as one more pin in the same handoff.</p>
       <ul>
@@ -117,43 +90,16 @@
     </article>
 
     <nav class="article-nav" aria-label="Lab">
-      <a rel="prev" href="/lab/edgeproof/"><small>Previous</small>EdgeProof</a>
+      <a rel="prev" href="/lab/onvif-mcp/"><small>Previous</small>onvif-mcp</a>
       <a rel="next" href="/lab/commissioning-walk/"><small>Next</small>Commissioning Walk</a>
     </nav>
-    <div class="article-signoff reveal"><span class="tick" aria-hidden="true"></span>Matthew Visher · <a href="mailto:hello@matthewvisher.com">hello@matthewvisher.com</a> · <a href="/">matthewvisher.com</a></div>
+    <div class="article-signoff">Matthew Visher · <a href="mailto:hello@matthewvisher.com">hello@matthewvisher.com</a> · <a href="/">matthewvisher.com</a></div>
   </main>
 
-  <footer class="footer">
-    <div class="footer__inner">
-      <div class="footer__cols">
-        <div>
-          <p class="footer__h">Work</p>
-          <ul>
-            <li><a href="/lab/">Lab</a></li>
-            <li><a href="https://github.com/oneshot2001/onvif-mcp">onvif-mcp</a></li>
-            <li><a href="https://github.com/oneshot2001/aar">Agent Action Receipts</a></li>
-            <li><a href="/lab/edgeproof/">EdgeProof</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="footer__h">Writing</p>
-          <ul>
-            <li><a href="/notes/">Notes from the Field</a></li>
-            <li><a href="/about/">About</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="footer__h">Elsewhere</p>
-          <ul>
-            <li><a href="/contact/">Contact</a></li>
-            <li><a href="https://www.linkedin.com/in/matthew-visher-6b4692a8/">LinkedIn</a></li>
-            <li><a href="https://github.com/oneshot2001">GitHub</a></li>
-            <li><a href="https://x.com/MatthewVisher">X</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="footer__legal">© 2026 Matthew Visher. Views and projects are my own and do not represent my employer.</p>
-    </div>
+  <footer class="foot">
+    <div class="foot__top"><a class="foot__cta" href="/contact/">Get in touch</a><a href="#top">Back to top ↑</a></div>
+    <nav class="foot__links" aria-label="Elsewhere"><a href="https://github.com/oneshot2001">GitHub</a><a href="https://www.linkedin.com/in/matthew-visher-6b4692a8/">LinkedIn</a><a href="https://x.com/MatthewVisher">X</a><a href="mailto:hello@matthewvisher.com">Email</a></nav>
+    <p class="foot__legal">© 2026 Matthew Visher. Views and projects are my own and do not represent my employer.</p>
   </footer>
 </body>
 </html>

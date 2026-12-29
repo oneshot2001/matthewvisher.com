@@ -18,16 +18,9 @@
   <meta name="twitter:title" content="onvif-mcp · Lab · Matthew Visher" />
   <meta name="twitter:description" content="An MCP server that gives AI agents a governed, receipted interface to security cameras: snapshots, PTZ, config drift checks, commissioning. AXIS VAPIX and ONVIF under one contract." />
   <meta name="twitter:image" content="https://matthewvisher.com/assets/og/og-home.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=JetBrains+Mono:wght@400;500&display=swap" />
   <link rel="icon" type="image/svg+xml" href="/assets/img/mark.svg" />
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261021a" />
-  <link rel="stylesheet" href="/assets/css/article.css?v=20260903c" />
-  <link rel="stylesheet" href="/assets/css/lab.css?v=20260929a" />
-  <link rel="stylesheet" href="/assets/css/motion.css?v=20260929a" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261229a" />
   <script defer data-domain="matthewvisher.com" src="https://plausible.io/js/script.js"></script>
-  <script src="/assets/js/motion.js" defer></script>
   <script type="application/ld+json">
   {
       "@context": "https://schema.org",
@@ -41,62 +34,39 @@
   }
   </script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-nav">
-    <div class="site-nav__inner">
-      <a class="site-nav__name" href="/"><svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="7" fill="currentColor"/><circle class="mark__dot" cx="13" cy="16.6" r="4.6"/></svg><span>Matthew Visher</span></a>
-      <nav class="site-nav__links" aria-label="Site">
-        <a href="/lab/" aria-current="page">Lab</a>
-        <a href="/notes/">Notes</a>
-        <a href="/about/">About</a>
-        <a href="https://github.com/oneshot2001">GitHub</a>
-      </nav>
-      <a class="btn btn--nav" href="/contact/">Get in touch</a>
-      <details class="site-nav__menu">
-        <summary>Menu</summary>
-        <nav aria-label="Site">
-          <a href="/lab/" aria-current="page">Lab</a>
-          <a href="/notes/">Notes</a>
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
-          <a href="https://github.com/oneshot2001">GitHub</a>
-          <a href="https://www.linkedin.com/in/matthew-visher-6b4692a8/">LinkedIn</a>
-        </nav>
-      </details>
-    </div>
+    <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="16" cy="16" r="7" fill="currentColor"/><circle cx="24" cy="8" r="4" fill="var(--lemon)"/></svg>Matthew Visher</a>
+    <nav aria-label="Site"><a href="/lab/" aria-current="true">Lab</a><a href="/notes/">Notes</a><a href="/about/">About</a><a href="/Matthew-Visher-Resume.pdf">Résumé</a><a href="/contact/">Contact</a></nav>
   </header>
 
   <main id="main">
-    <div class="article-masthead">
-      <div class="am-row"><span><span class="am-dot"></span>LAB · ONVIF-MCP</span><span class="am-no">01 / 06</span></div>
-      <div class="am-rule-thick"></div><div class="am-rule-hair"></div>
-    </div>
-    <a class="article-back" href="/lab/">&larr; Lab</a>
-
-    <header class="article-head reveal">
+    <header class="article-head">
+      <div class="am-row"><a href="/lab/">← Lab</a><span class="am-no">03 / 07</span></div>
       <p class="article-kicker">Open-source tool · MCP server</p>
       <h1 class="article-title">onvif-mcp</h1>
       <p class="article-dek">The governed doorway between AI agents and video infrastructure.</p>
       <dl class="lab-meta">
         <div><dt>Type</dt><dd>Open-source tool</dd></div>
-        <div><dt>Status</dt><dd><span class="status"><span class="tick" aria-hidden="true"></span>Active</span> · v0.1.0, experimental</dd></div>
-        <div><dt>Updated</dt><dd>Oct 2026</dd></div>
+        <div><dt>Status</dt><dd><span class="status">Active</span> · v0.1.0, experimental</dd></div>
+        <div><dt>Updated</dt><dd>Dec 2026</dd></div>
         <div><dt>Repo</dt><dd><a href="https://github.com/oneshot2001/onvif-mcp">github.com/oneshot2001/onvif-mcp</a></dd></div>
         <div><dt>License</dt><dd>MIT</dd></div>
       </dl>
+      <nav class="quick" aria-label="All projects"><a href="/lab/edgeproof/">EdgeProof</a><a href="/lab/aar/">Agent Action Receipts</a><a href="/lab/onvif-mcp/" aria-current="page">onvif-mcp</a><a href="/lab/camspec/">camspec</a><a href="/lab/commissioning-walk/">Commissioning Walk</a><a href="/lab/window/">The Window</a><a href="/lab/wrong-car/">72 Visible, Wrong Car</a></nav>
     </header>
 
     <article class="article-body">
       <h2>The problem in the field</h2>
-      <p class="first reveal">Most of what I learned about video evidence comes down to one question: can you prove where it came from and that nobody touched it? For twenty years that question was about footage. Now agents are reaching for the cameras themselves. An agent that can pull a snapshot or swing a PTZ head is an operator, and the record of what an agent did is usually a log line inside the same system that did it. Edit the log and nothing notices.</p>
+      <p class="first">Most of what I learned about video evidence comes down to one question: can you prove where it came from and that nobody touched it? For twenty years that question was about footage. Now agents are reaching for the cameras themselves. An agent that can pull a snapshot or swing a PTZ head is an operator, and the record of what an agent did is usually a log line inside the same system that did it. Edit the log and nothing notices.</p>
       <h2>Why the usual answers fail</h2>
       <p>ONVIF is the industry standard, and it is a swamp of SOAP, profiles, and vendor quirks. The quick fix is a thin wrapper that hands a model the raw camera API and puts the policy in the prompt. That leaves two holes. The agent can do anything the credential can do. And the check that stopped it lives nowhere. A gate that fires without leaving a record can't prove it ever fired.</p>
       <h2>What I built</h2>
-      <p>An MCP server over stdio. The tools are list_cameras, clock_check, get_snapshot, ptz_move, ptz_preset, get_receipts, commission_plan / apply / verify, and config_baseline / drift / remediate. Policy is per agent and fails closed: a tool allowlist, a camera allowlist, PTZ step and zoom limits, per-minute rate limits, and config-write grants with a hard denylist. An agent the policy doesn't name gets nothing. The server never writes a camera password anywhere; it reads them at startup from a local credential store. Its signing keys are files on the same machine.</p>
+      <p>An MCP server over stdio, or over HTTP as a gateway with a token for each agent. The tools are list_cameras, clock_check, get_snapshot, ptz_move, ptz_preset, get_receipts, commission_plan / apply / verify, and config_baseline / drift / remediate. Policy is per agent and fails closed: a tool allowlist, a camera allowlist, PTZ step and zoom limits, per-minute rate limits, and config-write grants with a hard denylist. An agent the policy doesn't name gets nothing. An approved change to a camera&#x27;s settings also needs a confirmation form that shows the exact change and asks for the camera&#x27;s id. The receipt records that the client confirmed, which isn&#x27;t proof that a person saw the form. The server never writes a camera password anywhere; it reads them at startup from a local credential store. Its signing keys are files on the same machine. In gateway mode a separate vault holds the passwords and does the signing, but the server still receives the passwords the vault releases. The vault isn&#x27;t in the public repo, and the tools that write camera settings are refused in that mode for now.</p>
       <h2>How it works</h2>
-      <p>Every call the policy rules on, allowed or denied, appends a receipt to a JSONL file. Each receipt carries the hash of the one before it and an ed25519 signature. Frames are content-hashed, so a snapshot can be tied to the receipt that produced it. Running with <code>--verify</code> walks the chain, and if any value in a receipt has changed it names the exact sequence number. It catches a receipt pulled from the middle of the chain and checks the signed handoffs. It has a blind spot at the end: receipts cut off after the last signed handoff disappear without a trace. This is receipt 223 from the repo&#x27;s own chain, trimmed: an agent asked to swing a camera 90° when its policy allows 30°.</p>
+      <p>Every call the policy rules on, allowed or denied, appends a receipt to a JSONL file. Each receipt carries the hash of the one before it and an ed25519 signature. Frames are content-hashed, so a snapshot can be tied to the receipt that produced it. Running with <code>--verify</code> walks the chain, and if any value in a receipt has changed it names the exact sequence number. It catches a receipt pulled from the middle of the chain and checks the signed handoffs. It has a blind spot: nothing outside the folder vouches for the newest receipt. Cut off the end, delete a handoff, or put back an older copy of the file, and it still verifies. This is receipt 223 from the repo&#x27;s own chain, trimmed: an agent asked to swing a camera 90° when its policy allows 30°.</p>
 <pre class="specimen" role="figure" aria-label="onvif-mcp denied-call receipt, seq 223">{
   "seq":       223,
   "ts":        "2026-09-18T21:40:36.626Z",
@@ -108,11 +78,11 @@
   "prev":      "a2155062…bb68b",
   "sig":       "4WpvGtYq…R77Bw=="
 }</pre>
-      <p>Snapshot and preset calls also write receipts in the <a href="/lab/aar/">Agent Action Receipts</a> wire format. Since October 12 that is AAR v0.2.3: the signed attempt is written to disk before the command goes to the camera, and if that write fails, the call is refused. All 22 live bundles written since then, snapshots from my three cameras, verify as conformant in pyref v0.2.5. Receipts written between August 15 and October 12 stay in that week&#x27;s pre-release format, which the released verifiers reject. The main chain uses AAR&#x27;s vocabulary but is not wire-conformant. Since October 15, no receipt in either format says a reading was independently sensed. A camera reporting back on a command it was just given is the camera vouching for itself, so the strongest thing a receipt says is that the device acknowledged it. Under the one tool contract there are two transports, AXIS VAPIX over HTTP CGI and ONVIF SOAP, picked per camera for device info, snapshots and PTZ moves. Presets, the clock check, commissioning and the config tools still need VAPIX. The SOAP is hand-authored. I claim no ONVIF conformance.</p>
+      <p>Snapshot and preset calls also write receipts in the <a href="/lab/aar/">Agent Action Receipts</a> wire format. Since October 12 that is AAR v0.2.3: the signed attempt is written to disk before the command goes to the camera, and if that write fails, the call is refused. All 37 live bundles in the public repo since then, 36 snapshots and one preset recall, verify as conformant in pyref v0.4.3, re-run December 29. Receipts written between August 15 and October 12 stay in that week&#x27;s pre-release format, which the released verifiers reject. The main chain uses AAR&#x27;s vocabulary but is not wire-conformant. Since October 15, no receipt in either format says a reading was independently sensed. A camera reporting back on a command it was just given is the camera vouching for itself, so the strongest thing a receipt says is that the device acknowledged it. Under the one tool contract there are two transports, AXIS VAPIX over HTTP CGI and ONVIF SOAP, picked per camera for device info, snapshots and PTZ moves. Preset recall works over both, and ran live over ONVIF on December 7. The clock check, commissioning and the config tools still need VAPIX. The SOAP is hand-authored. I claim no ONVIF conformance.</p>
       <h2>Where it stands</h2>
-      <p>Version 0.1.0, experimental, tested against the three AXIS cameras on my own bench. Two things I measured rather than read: on AXIS OS 12.9.57 the admin account works for ONVIF over digest auth, while older 12.x firmware needs a separate ONVIF account. RelativeMove pan maps to degrees divided by 360 exactly; tilt and zoom are approximate. No non-AXIS hardware has been tried. The main chain and the handoffs are signed with one key for every agent. The AAR bundles use a key per agent and role, but one process holds them all. The config drift tools were already in when I posted it to Hacker News on August 20, 2026. Since then it has gained optional certificate pinning (live on one camera), event checks during commissioning, rate limits, a camera clock check, and 705 tests that run offline. As of October 17 the signed commissioning handoff also records what the camera&#x27;s clock said, a reference frame with its hash, and where the PTZ head was pointing. When the same camera has an earlier signed handoff on file, a verify run reports what changed since then: the head position, the location note and the clock offset. It doesn&#x27;t compare the frames; it names the earlier one for a person to look at. There is no &quot;moved&quot; flag; a person decides what a difference means. The first of these runs, on my Q6358, found its clock 9 minutes 40 seconds fast against my machine, with NTP turned on but not synced since the last restart. A second run 13 seconds later found the head in the same position and the clock offset within the margin the two readings allow. The handoff says in writing that none of this is part of pass/fail, and that none of it proves the time was right or where the camera physically is.</p>
+      <p>Version 0.1.0, experimental, with no tagged release yet. It has been tested against three AXIS cameras on my own bench; two are on it now. Two things I measured rather than read: on AXIS OS 12.9.57 the admin account works for ONVIF over digest auth, while older 12.x firmware needs a separate ONVIF account. RelativeMove pan maps to degrees divided by 360 exactly; tilt and zoom are approximate. No non-AXIS hardware has been tried. Outside gateway mode, the main chain and the handoffs are signed with one key for every agent. The AAR bundles use a key per agent and role, but one process holds them all. The config drift tools were already in when I posted it to Hacker News on August 20, 2026. Since then it has gained optional certificate pinning, event checks during commissioning, rate limits, a camera clock check, a command-line client, and a report of what each agent is allowed to do. The public repo has 2,110 tests that run offline, all passing on December 29. Since December 9 the receipt for a move also carries the position the camera reported before and after it. As of October 17 the signed commissioning handoff also records what the camera&#x27;s clock said, a reference frame with its hash, and where the PTZ head was pointing. When the same camera has an earlier signed handoff on file, a verify run reports what changed since then: the head position, the location note and the clock offset. It doesn&#x27;t compare the frames; it names the earlier one for a person to look at. There is no &quot;moved&quot; flag; a person decides what a difference means. The first of these runs, on my Q6358, found its clock 9 minutes 40 seconds fast against my machine, with NTP turned on but not synced since the last restart. A second run 13 seconds later found the head in the same position and the clock offset within the margin the two readings allow. The handoff says in writing that none of this is part of pass/fail, and that none of it proves the time was right or where the camera physically is.</p>
       <h2>What's next</h2>
-      <p>Per-agent signing keys and a signed policy file, clip export, non-AXIS ONVIF hardware, and alignment with the MCP 2026-07-28 stateless revision. A side-ship came out of this work: <a href="https://github.com/oneshot2001/vapix-openapi">vapix-openapi</a>, an MIT-licensed OpenAPI description of the fifteen VAPIX paths I needed.</p>
+      <p>Per-agent signing keys and a signed policy file, clip export, non-AXIS ONVIF hardware, and alignment with the MCP 2026-07-28 stateless revision. A side-ship came out of this work: <a href="https://github.com/oneshot2001/vapix-openapi">vapix-openapi</a>, an MIT-licensed OpenAPI description of eleven VAPIX paths, now at v0.2.1. Every operation in it was either run against a real camera, with the evidence in the repo, or is labeled as untested.</p>
       <ul>
         <li><a href="https://github.com/oneshot2001/onvif-mcp">github.com/oneshot2001/onvif-mcp</a></li>
         <li><a href="https://github.com/oneshot2001/vapix-openapi">github.com/oneshot2001/vapix-openapi</a></li>
@@ -121,42 +91,16 @@
     </article>
 
     <nav class="article-nav" aria-label="Lab">
-      <a rel="next" href="/lab/aar/"><small>Next</small>Agent Action Receipts</a>
+      <a rel="prev" href="/lab/aar/"><small>Previous</small>Agent Action Receipts</a>
+      <a rel="next" href="/lab/camspec/"><small>Next</small>camspec</a>
     </nav>
-    <div class="article-signoff reveal"><span class="tick" aria-hidden="true"></span>Matthew Visher · <a href="mailto:hello@matthewvisher.com">hello@matthewvisher.com</a> · <a href="/">matthewvisher.com</a></div>
+    <div class="article-signoff">Matthew Visher · <a href="mailto:hello@matthewvisher.com">hello@matthewvisher.com</a> · <a href="/">matthewvisher.com</a></div>
   </main>
 
-  <footer class="footer">
-    <div class="footer__inner">
-      <div class="footer__cols">
-        <div>
-          <p class="footer__h">Work</p>
-          <ul>
-            <li><a href="/lab/">Lab</a></li>
-            <li><a href="https://github.com/oneshot2001/onvif-mcp">onvif-mcp</a></li>
-            <li><a href="https://github.com/oneshot2001/aar">Agent Action Receipts</a></li>
-            <li><a href="/lab/edgeproof/">EdgeProof</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="footer__h">Writing</p>
-          <ul>
-            <li><a href="/notes/">Notes from the Field</a></li>
-            <li><a href="/about/">About</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="footer__h">Elsewhere</p>
-          <ul>
-            <li><a href="/contact/">Contact</a></li>
-            <li><a href="https://www.linkedin.com/in/matthew-visher-6b4692a8/">LinkedIn</a></li>
-            <li><a href="https://github.com/oneshot2001">GitHub</a></li>
-            <li><a href="https://x.com/MatthewVisher">X</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="footer__legal">© 2026 Matthew Visher. Views and projects are my own and do not represent my employer.</p>
-    </div>
+  <footer class="foot">
+    <div class="foot__top"><a class="foot__cta" href="/contact/">Get in touch</a><a href="#top">Back to top ↑</a></div>
+    <nav class="foot__links" aria-label="Elsewhere"><a href="https://github.com/oneshot2001">GitHub</a><a href="https://www.linkedin.com/in/matthew-visher-6b4692a8/">LinkedIn</a><a href="https://x.com/MatthewVisher">X</a><a href="mailto:hello@matthewvisher.com">Email</a></nav>
+    <p class="foot__legal">© 2026 Matthew Visher. Views and projects are my own and do not represent my employer.</p>
   </footer>
 </body>
 </html>

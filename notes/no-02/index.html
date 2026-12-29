@@ -18,51 +18,21 @@
   <meta name="twitter:title" content="We taught agents to act. We didn&#x27;t teach them to leave a receipt." />
   <meta name="twitter:description" content="When an AI agent takes an action inside a physical security system, what record does it leave behind? I went looking. I don&#x27;t think I can finish this alone." />
   <meta name="twitter:image" content="https://matthewvisher.com/notes/no-02/og.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=JetBrains+Mono:wght@400;500&display=swap" />
   <link rel="icon" type="image/svg+xml" href="/assets/img/mark.svg" />
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261021a" />
-  <link rel="stylesheet" href="/assets/css/article.css?v=20260903c" />
-  <link rel="stylesheet" href="/assets/css/motion.css?v=20260929a" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261229a" />
   <script defer data-domain="matthewvisher.com" src="https://plausible.io/js/script.js"></script>
-  <script src="/assets/js/motion.js" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-nav">
-    <div class="site-nav__inner">
-      <a class="site-nav__name" href="/"><svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="7" fill="currentColor"/><circle class="mark__dot" cx="13" cy="16.6" r="4.6"/></svg><span>Matthew Visher</span></a>
-      <nav class="site-nav__links" aria-label="Site">
-        <a href="/lab/">Lab</a>
-        <a href="/notes/" aria-current="page">Notes</a>
-        <a href="/about/">About</a>
-        <a href="https://github.com/oneshot2001">GitHub</a>
-      </nav>
-      <a class="btn btn--nav" href="/contact/">Get in touch</a>
-      <details class="site-nav__menu">
-        <summary>Menu</summary>
-        <nav aria-label="Site">
-          <a href="/lab/">Lab</a>
-          <a href="/notes/" aria-current="page">Notes</a>
-          <a href="/about/">About</a>
-          <a href="/contact/">Contact</a>
-          <a href="https://github.com/oneshot2001">GitHub</a>
-          <a href="https://www.linkedin.com/in/matthew-visher-6b4692a8/">LinkedIn</a>
-        </nav>
-      </details>
-    </div>
+    <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="16" cy="16" r="7" fill="currentColor"/><circle cx="24" cy="8" r="4" fill="var(--lemon)"/></svg>Matthew Visher</a>
+    <nav aria-label="Site"><a href="/lab/">Lab</a><a href="/notes/" aria-current="true">Notes</a><a href="/about/">About</a><a href="/Matthew-Visher-Resume.pdf">Résumé</a><a href="/contact/">Contact</a></nav>
   </header>
 
   <main id="main">
-    <div class="article-masthead">
-      <div class="am-row"><span><span class="am-dot"></span>NOTES FROM THE FIELD</span><span class="am-no">NO. 02</span></div>
-      <div class="am-rule-thick"></div><div class="am-rule-hair"></div>
-    </div>
-    <a class="article-back" href="/notes/">&larr; Notes from the Field</a>
-
-    <header class="article-head reveal">
+    <header class="article-head">
+      <div class="am-row"><a href="/notes/">← Notes from the Field</a><span class="am-no">NO. 02</span></div>
       <p class="article-kicker">Agents · Accountability</p>
       <h1 class="article-title">We taught agents to act. We didn&#x27;t teach them to leave a receipt.</h1>
       <p class="article-dek">When an AI agent takes an action inside a physical security system, what record does it leave behind? I went looking. I don&#x27;t think I can finish this alone.</p>
@@ -70,7 +40,7 @@
     </header>
 
     <article class="article-body">
-      <p class="first reveal">Last week I wrote about a camera company that shipped tooling for an AI agent instead of a person. That post ended on a question I couldn&#x27;t answer, and I&#x27;ve spent the days since chasing it. Here&#x27;s where I&#x27;ve gotten to. I&#x27;m posting it because I don&#x27;t think I can finish it alone.</p>
+      <p class="first">Last week I wrote about a camera company that shipped tooling for an AI agent instead of a person. That post ended on a question I couldn&#x27;t answer, and I&#x27;ve spent the days since chasing it. Here&#x27;s where I&#x27;ve gotten to. I&#x27;m posting it because I don&#x27;t think I can finish it alone.</p>
       <p>The question is easy to ask and apparently hard to answer. When an agent takes an action inside a physical security system, what record does it leave behind?</p>
       <h2>What&#x27;s actually shipping</h2>
       <p>This isn&#x27;t hypothetical anymore. Rhombus published a workflow in July where an agent checks camera occupancy after hours, then calls a building management API to drop empty floors into energy-saving mode. Wowza launched a framework that fires downstream workflows off live video, model-agnostic, which is the sensible way to build it. Ambient put its agentic work around response and triage rather than detection. That&#x27;s the honest place to put it.</p>
@@ -112,40 +82,13 @@
       <a rel="prev" href="/notes/no-01/"><small>Previous</small>NO. 01 &middot; A camera company just treated an AI agent as its user.</a>
       <a rel="next" href="/notes/no-04/"><small>Next</small>NO. 04 &middot; Both of them typed a reason. The system wrote it down.</a>
     </nav>
-    <div class="article-signoff reveal"><span class="tick" aria-hidden="true"></span>Matthew Visher · <a href="mailto:hello@matthewvisher.com">hello@matthewvisher.com</a> · <a href="/">matthewvisher.com</a></div>
+    <div class="article-signoff">Matthew Visher · <a href="mailto:hello@matthewvisher.com">hello@matthewvisher.com</a> · <a href="/">matthewvisher.com</a></div>
   </main>
 
-  <footer class="footer">
-    <div class="footer__inner">
-      <div class="footer__cols">
-        <div>
-          <p class="footer__h">Work</p>
-          <ul>
-            <li><a href="/lab/">Lab</a></li>
-            <li><a href="https://github.com/oneshot2001/onvif-mcp">onvif-mcp</a></li>
-            <li><a href="https://github.com/oneshot2001/aar">Agent Action Receipts</a></li>
-            <li><a href="/lab/edgeproof/">EdgeProof</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="footer__h">Writing</p>
-          <ul>
-            <li><a href="/notes/">Notes from the Field</a></li>
-            <li><a href="/about/">About</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="footer__h">Elsewhere</p>
-          <ul>
-            <li><a href="/contact/">Contact</a></li>
-            <li><a href="https://www.linkedin.com/in/matthew-visher-6b4692a8/">LinkedIn</a></li>
-            <li><a href="https://github.com/oneshot2001">GitHub</a></li>
-            <li><a href="https://x.com/MatthewVisher">X</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="footer__legal">© 2026 Matthew Visher. Views and projects are my own and do not represent my employer.</p>
-    </div>
+  <footer class="foot">
+    <div class="foot__top"><a class="foot__cta" href="/contact/">Get in touch</a><a href="#top">Back to top ↑</a></div>
+    <nav class="foot__links" aria-label="Elsewhere"><a href="https://github.com/oneshot2001">GitHub</a><a href="https://www.linkedin.com/in/matthew-visher-6b4692a8/">LinkedIn</a><a href="https://x.com/MatthewVisher">X</a><a href="mailto:hello@matthewvisher.com">Email</a></nav>
+    <p class="foot__legal">© 2026 Matthew Visher. Views and projects are my own and do not represent my employer.</p>
   </footer>
 </body>
 </html>

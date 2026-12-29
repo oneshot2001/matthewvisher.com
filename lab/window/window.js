@@ -22,7 +22,7 @@ const video = stage.querySelector('video');
 
 const css = getComputedStyle(document.documentElement);
 const C = {
-  room: css.getPropertyValue('--charcoal').trim(),
+  room: css.getPropertyValue('--ink').trim(),
   line: css.getPropertyValue('--muted-on-dark').trim(),
   dot: css.getPropertyValue('--lemon').trim(),
 };

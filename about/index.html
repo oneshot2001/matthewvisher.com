@@ -18,17 +18,11 @@
   <meta name="twitter:title" content="About · Matthew Visher" />
   <meta name="twitter:description" content="20 years in law enforcement, major investigations and covert surveillance. Now building verification tools for physical security." />
   <meta name="twitter:image" content="https://matthewvisher.com/assets/og/og-home.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=JetBrains+Mono:wght@400;500&display=swap" />
   <link rel="icon" type="image/svg+xml" href="/assets/img/mark.svg" />
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261021a" />
-  <link rel="stylesheet" href="/assets/css/motion.css?v=20260929a" />
-  <link rel="stylesheet" href="/assets/css/pages.css?v=20261021a" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261229a" />
   <link rel="preload" as="image" href="/assets/video/standing-post-start.jpg" />
   <noscript><style>.pg-about-reel video { display: none; }</style></noscript>
   <script defer data-domain="matthewvisher.com" src="https://plausible.io/js/script.js"></script>
-  <script src="/assets/js/motion.js" defer></script>
   <script src="/assets/js/about.js" defer></script>
   <script type="application/ld+json">
   {
@@ -53,188 +47,157 @@
   }
   </script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-nav">
-    <div class="site-nav__inner">
-      <a class="site-nav__name" href="/"><svg class="mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="7" fill="currentColor"/><circle class="mark__dot" cx="13" cy="16.6" r="4.6"/></svg><span>Matthew Visher</span></a>
-      <nav class="site-nav__links" aria-label="Site">
-        <a href="/lab/">Lab</a>
-        <a href="/notes/">Notes</a>
-        <a href="/about/" aria-current="page">About</a>
-        <a href="https://github.com/oneshot2001">GitHub</a>
-      </nav>
-      <a class="btn btn--nav" href="/contact/">Get in touch</a>
-      <details class="site-nav__menu">
-        <summary>Menu</summary>
-        <nav aria-label="Site">
-          <a href="/lab/">Lab</a>
-          <a href="/notes/">Notes</a>
-          <a href="/about/" aria-current="page">About</a>
-          <a href="/contact/">Contact</a>
-          <a href="https://github.com/oneshot2001">GitHub</a>
-          <a href="https://www.linkedin.com/in/matthew-visher-6b4692a8/">LinkedIn</a>
-        </nav>
-      </details>
-    </div>
+    <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="16" cy="16" r="7" fill="currentColor"/><circle cx="24" cy="8" r="4" fill="var(--lemon)"/></svg>Matthew Visher</a>
+    <nav aria-label="Site"><a href="/lab/">Lab</a><a href="/notes/">Notes</a><a href="/about/" aria-current="page">About</a><a href="/Matthew-Visher-Resume.pdf">Résumé</a><a href="/contact/">Contact</a></nav>
   </header>
 
   <main id="main">
     <p class="print-only">Matthew Visher · hello@matthewvisher.com · matthewvisher.com · Salt Lake City, Utah</p>
 
-    <section class="tile tile--dark pg-about-head">
+    <div class="head about-head">
+      <div>
+        <h1>About</h1>
+        <p class="lead">One career, told in order.</p>
+        <div class="actions"><a class="btn btn--primary" href="/Matthew-Visher-Resume.pdf" download>Download PDF résumé</a></div>
+      </div>
       <div class="pg-about-reel">
-        <img class="pg-about-reel__glow" src="/assets/video/standing-post-start.jpg" alt="" width="1080" height="1920" />
-        <div class="pg-about-reel__media">
-          <img src="/assets/video/standing-post-start.jpg" alt="Matthew standing still on a downtown sidewalk in late sun while passers-by blur past him" width="1080" height="1920" />
-          <video muted playsinline loop preload="none" poster="/assets/video/standing-post-start.jpg" aria-hidden="true"></video>
-        </div>
-        <div class="pg-about-reel__bar">
-          <button class="pg-about-reel__pill pg-mono" type="button" hidden>Pause clip</button>
-          <p class="pg-about-reel__pill pg-mono">AI-generated, my likeness</p>
+        <img src="/assets/video/standing-post-start.jpg" alt="Matthew standing still on a downtown sidewalk in late sun while passers-by blur past him" width="1080" height="1920" />
+        <video muted playsinline loop preload="none" poster="/assets/video/standing-post-start.jpg" aria-hidden="true"></video>
+        <div class="pg-about-reel__bar micro">
+          <button type="button" hidden>Pause clip</button>
+          <p>AI-generated, my likeness</p>
         </div>
       </div>
-      <div class="tile__inner tile__inner--prose about-band">
-        <div>
-          <h1>About</h1>
-          <p class="t-lead stack-lead">One career, told in order.</p>
-          <div class="prose">
-            <p>I spent 20 years as a sworn law enforcement officer, retiring as a sergeant. That means two decades of using the tools this industry sells: the cameras, the plate readers, the records systems, the video that did or didn't hold up when it mattered.</p>
-          </div>
-          <div class="actions">
-            <a class="btn btn--secondary" href="/Matthew-Visher-Resume.pdf" download>Download PDF résumé</a>
-          </div>
-        </div>
+    </div>
+
+    <section class="sec story">
+      <p>I spent 20 years as a sworn law enforcement officer, retiring as a sergeant. That means two decades of using the tools this industry sells: the cameras, the plate readers, the records systems, the video that did or didn't hold up when it mattered.</p>
+      <p class="quote">Most of that technology was built by people who never had to depend on it at 2 a.m. You can tell.</p>
+      <div>
+        <p>Much of that career was spent on major investigations and covert surveillance: building covert hides, running video surveillance, and standing up quick, hasty deployments of covert and overt camera platforms to capture intelligence or evidence on long-running, sensitive, high-value cases. When a platform failed on one of those, you didn't lose a data point. You lost weeks of work, and sometimes the case.</p>
+        <p>Today I work on the other side of the counter. My day job is leading law enforcement business development for an AI video analytics company. On my own time I build independent tools that attack the gaps I kept running into: cameras that can't prove they were installed right, video that can't prove it's untampered, AI agents that can't prove what they did.</p>
       </div>
     </section>
 
-    <section class="tile reveal tile--parchment">
-      <div class="tile__inner pg-wrap pg-story">
-          <p>Much of that career was spent on major investigations and covert surveillance: building covert hides, running video surveillance, and standing up quick, hasty deployments of covert and overt camera platforms to capture intelligence or evidence on long-running, sensitive, high-value cases. When a platform failed on one of those, you didn't lose a data point. You lost weeks of work, and sometimes the case.</p>
-        <p class="pg-quote">Most of that technology was built by people who never had to depend on it at 2 a.m. You can tell.</p>
-          <p>Today I work on the other side of the counter. My day job is leading law enforcement business development for an AI video analytics company. On my own time I build independent tools that attack the gaps I kept running into: cameras that can't prove they were installed right, video that can't prove it's untampered, AI agents that can't prove what they did.</p>
-      </div>
+    <section class="sec">
+      <h2>What I work on</h2>
+      <ul class="list">
+        <li class="card">
+          <div class="card__meta"><span>01</span></div>
+          <h3>Verification</h3>
+          <p>Signed video evidence and provenance (<a href="/lab/edgeproof/">EdgeProof</a>), and signed receipts for AI agent actions (<a href="/lab/aar/">AAR</a>). If it can't survive a challenge, it isn't evidence.</p>
+        </li>
+        <li class="card">
+          <div class="card__meta"><span>02</span></div>
+          <h3>Commissioning</h3>
+          <p>Tools that turn "the camera shows a picture" into a measurable pass or fail (<a href="/lab/camspec/">camspec</a>, the <a href="/lab/commissioning-walk/">Commissioning Walk</a>).</p>
+        </li>
+        <li class="card">
+          <div class="card__meta"><span>03</span></div>
+          <h3>Agent infrastructure</h3>
+          <p>Making cameras and physical security systems something AI agents can actually operate (<a href="/lab/onvif-mcp/">onvif-mcp</a>).</p>
+        </li>
+        <li class="card">
+          <div class="card__meta"><span>04</span></div>
+          <h3>Writing</h3>
+          <p><a href="/notes/">Notes from the Field</a>, a series on what AI in physical security looks like when you've stood on both sides of it.</p>
+        </li>
+      </ul>
     </section>
 
-    <section class="tile reveal tile--light">
-      <div class="tile__inner pg-wrap">
-        <h2 class="pg-h2">What I work on</h2>
-        <ul class="pg-work">
-          <li><h3>Verification</h3><p>Signed video evidence and provenance (<a class="link" href="/lab/edgeproof/">EdgeProof</a>), and signed receipts for AI agent actions (<a class="link" href="/lab/aar/">AAR</a>). If it can't survive a challenge, it isn't evidence.</p></li>
-          <li><h3>Commissioning</h3><p>Tools that turn "the camera shows a picture" into a measurable pass or fail (<a class="link" href="/lab/camspec/">camspec</a>, the <a class="link" href="/lab/commissioning-walk/">Commissioning Walk</a>).</p></li>
-          <li><h3>Agent infrastructure</h3><p>Making cameras and physical security systems something AI agents can actually operate (<a class="link" href="/lab/onvif-mcp/">onvif-mcp</a>).</p></li>
-          <li><h3>Writing</h3><p><a class="link" href="/notes/">Notes from the Field</a>, a series on what AI in physical security looks like when you've stood on both sides of it.</p></li>
+    <section class="sec">
+      <h2>The progression</h2>
+      <ol class="list">
+        <li class="card">
+          <div class="card__meta"><span>01</span></div>
+          <h3>Practitioner</h3>
+          <p>20 years sworn law enforcement, retired sergeant. Major investigations, covert surveillance, covert hides, rapid deployment of covert and overt video platforms on sensitive high-value cases.</p>
+        </li>
+        <li class="card">
+          <div class="card__meta"><span>02</span></div>
+          <h3>Translator</h3>
+          <p>Moved to the vendor side to explain agencies to technologists and technology to agencies.</p>
+        </li>
+        <li class="card">
+          <div class="card__meta"><span>03</span></div>
+          <h3>Product leader</h3>
+          <p>Director of law enforcement business development at an AI video analytics company.</p>
+        </li>
+        <li class="card">
+          <div class="card__meta"><span>04</span></div>
+          <h3>Builder</h3>
+          <p>Independent open-source tools and products for verification and commissioning.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="sec" id="timeline">
+      <h2>Timeline</h2>
+      <ol class="list">
+        <li class="card">
+          <div class="card__meta"><span>2026–</span></div>
+          <h3>Independent builder</h3>
+          <p>onvif-mcp, Agent Action Receipts, EdgeProof, camspec, Commissioning Walk</p>
+          <p>Open-source verification and commissioning tools for physical security.</p>
+        </li>
+        <li class="card">
+          <div class="card__meta"><span>2026–</span></div>
+          <h3>Director of Law Enforcement Business Development</h3>
+          <p>An AI video analytics company</p>
+          <p>Real-time crime centers and agency deployments; the vendor side of the counter.</p>
+        </li>
+        <li class="card">
+          <div class="card__meta"><span>2021–2026</span></div>
+          <h3>Regional Sales Manager</h3>
+          <p>Axis Communications, Utah</p>
+          <p>Camera and access-control solutions for financial institutions and public agencies; integrator and A&amp;E partnerships.</p>
+        </li>
+        <li class="card">
+          <div class="card__meta"><span>2020–2021</span></div>
+          <h3>Investigator</h3>
+          <p>Utah Division of Occupational and Professional Licensing</p>
+          <p>Regulatory compliance investigations; intelligence-platform consulting for real-time threat assessment.</p>
+        </li>
+        <li class="card">
+          <div class="card__meta"><span>2017–2020</span></div>
+          <h3>Fraud &amp; Security Specialist Manager</h3>
+          <p>Deseret First Credit Union</p>
+          <p>Fraud program (SAR/CTR, BSA/AML), physical security infrastructure (Axis + Milestone), law-enforcement liaison.</p>
+        </li>
+        <li class="card">
+          <div class="card__meta"><span>1996–2017</span></div>
+          <h3>Police Sergeant</h3>
+          <p>Unified Police Department, Salt Lake City</p>
+          <p>Supervised multi-agency federal task forces (US Marshals, DEA, ATF, FBI, DHS); financial-crime and asset-forfeiture investigations; protocols for high-risk surveillance and confidential-informant management.</p>
+        </li>
+      </ol>
+      <p class="note-line">Certifications: Federal Task Force Operations · Axis Communications Systems · Milestone Systems · BSA/AML Compliance.<br />Education: Salt Lake Community College.</p>
+    </section>
+
+    <section class="sec split">
+      <div>
+        <h2>Operating principles</h2>
+        <ul>
+          <li>Measure before claiming. Frozen thresholds beat vibes.</li>
+          <li>Evidence over demos. A signed record beats a screenshot.</li>
+          <li>Build for the person who inherits the install.</li>
         </ul>
       </div>
-    </section>
-
-    <section class="tile reveal tile--parchment">
-      <div class="tile__inner pg-wrap">
-        <h2 class="pg-h2">The progression</h2>
-        <dl class="pg-path">
-          <div><dt>Practitioner</dt><dd>20 years sworn law enforcement, retired sergeant. Major investigations, covert surveillance, covert hides, rapid deployment of covert and overt video platforms on sensitive high-value cases.</dd></div>
-          <div><dt>Translator</dt><dd>Moved to the vendor side to explain agencies to technologists and technology to agencies.</dd></div>
-          <div><dt>Product leader</dt><dd>Director of law enforcement business development at an AI video analytics company.</dd></div>
-          <div><dt>Builder</dt><dd>Independent open-source tools and products for verification and commissioning.</dd></div>
-        </dl>
+      <div>
+        <h2>Disclosure</h2>
+        <p>Everything on this site is my own independent work and my own views. Nothing here draws on my employer's proprietary technology, customers, or data, and nothing here should be read as speaking for them.</p>
       </div>
     </section>
-
-    <section class="tile tile--light">
-      <div class="tile__inner pg-wrap pg-record">
-        <section id="timeline" class="reveal">
-          <h2 class="pg-h2">Timeline</h2>
-          <ol class="timeline">
-            <li>
-              <span class="timeline__years">2026–</span>
-              <h3 class="timeline__role">Independent builder</h3>
-              <p class="timeline__org">onvif-mcp, Agent Action Receipts, EdgeProof, camspec, Commissioning Walk</p>
-              <p class="timeline__note">Open-source verification and commissioning tools for physical security.</p>
-            </li>
-            <li>
-              <span class="timeline__years">2026–</span>
-              <h3 class="timeline__role">Director of Law Enforcement Business Development</h3>
-              <p class="timeline__org">An AI video analytics company</p>
-              <p class="timeline__note">Real-time crime centers and agency deployments; the vendor side of the counter.</p>
-            </li>
-            <li>
-              <span class="timeline__years">2021–2026</span>
-              <h3 class="timeline__role">Regional Sales Manager</h3>
-              <p class="timeline__org">Axis Communications, Utah</p>
-              <p class="timeline__note">Camera and access-control solutions for financial institutions and public agencies; integrator and A&amp;E partnerships.</p>
-            </li>
-            <li>
-              <span class="timeline__years">2020–2021</span>
-              <h3 class="timeline__role">Investigator</h3>
-              <p class="timeline__org">Utah Division of Occupational and Professional Licensing</p>
-              <p class="timeline__note">Regulatory compliance investigations; intelligence-platform consulting for real-time threat assessment.</p>
-            </li>
-            <li>
-              <span class="timeline__years">2017–2020</span>
-              <h3 class="timeline__role">Fraud &amp; Security Specialist Manager</h3>
-              <p class="timeline__org">Deseret First Credit Union</p>
-              <p class="timeline__note">Fraud program (SAR/CTR, BSA/AML), physical security infrastructure (Axis + Milestone), law-enforcement liaison.</p>
-            </li>
-            <li>
-              <span class="timeline__years">1996–2017</span>
-              <h3 class="timeline__role">Police Sergeant</h3>
-              <p class="timeline__org">Unified Police Department, Salt Lake City</p>
-              <p class="timeline__note">Supervised multi-agency federal task forces (US Marshals, DEA, ATF, FBI, DHS); financial-crime and asset-forfeiture investigations; protocols for high-risk surveillance and confidential-informant management.</p>
-            </li>
-          </ol>
-          <p class="t-caption timeline__caption">Certifications: Federal Task Force Operations · Axis Communications Systems · Milestone Systems · BSA/AML Compliance.<br />Education: Salt Lake Community College.</p>
-        </section>
-        <aside class="pg-rail reveal" aria-label="Principles and disclosure">
-          <div>
-            <h2>Operating principles</h2>
-            <ul>
-              <li>Measure before claiming. Frozen thresholds beat vibes.</li>
-              <li>Evidence over demos. A signed record beats a screenshot.</li>
-              <li>Build for the person who inherits the install.</li>
-            </ul>
-          </div>
-          <div>
-            <h2>Disclosure</h2>
-            <p class="fine">Everything on this site is my own independent work and my own views. Nothing here draws on my employer's proprietary technology, customers, or data, and nothing here should be read as speaking for them.</p>
-          </div>
-        </aside>
-      </div>
-    </section>
-
   </main>
 
-  <footer class="footer">
-    <div class="footer__inner">
-      <div class="footer__cols">
-        <div>
-          <p class="footer__h">Work</p>
-          <ul>
-            <li><a href="/lab/">Lab</a></li>
-            <li><a href="https://github.com/oneshot2001/onvif-mcp">onvif-mcp</a></li>
-            <li><a href="https://github.com/oneshot2001/aar">Agent Action Receipts</a></li>
-            <li><a href="/lab/edgeproof/">EdgeProof</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="footer__h">Writing</p>
-          <ul>
-            <li><a href="/notes/">Notes from the Field</a></li>
-            <li><a href="/about/">About</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="footer__h">Elsewhere</p>
-          <ul>
-            <li><a href="/contact/">Contact</a></li>
-            <li><a href="https://www.linkedin.com/in/matthew-visher-6b4692a8/">LinkedIn</a></li>
-            <li><a href="https://github.com/oneshot2001">GitHub</a></li>
-            <li><a href="https://x.com/MatthewVisher">X</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="footer__legal">© 2026 Matthew Visher. Views and projects are my own and do not represent my employer.</p>
-    </div>
+  <footer class="foot">
+    <div class="foot__top"><a class="foot__cta" href="/contact/">Get in touch</a><a href="#top">Back to top ↑</a></div>
+    <nav class="foot__links" aria-label="Elsewhere"><a href="https://github.com/oneshot2001">GitHub</a><a href="https://www.linkedin.com/in/matthew-visher-6b4692a8/">LinkedIn</a><a href="https://x.com/MatthewVisher">X</a><a href="mailto:hello@matthewvisher.com">Email</a></nav>
+    <p class="foot__legal">© 2026 Matthew Visher. Views and projects are my own and do not represent my employer.</p>
   </footer>
 </body>
 </html>

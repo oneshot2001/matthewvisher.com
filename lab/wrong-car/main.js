@@ -9,18 +9,18 @@ PH.forEach((p, i) => { const li = document.createElement("li"); li.innerHTML = `
 // curve, built once
 const svg = document.getElementById("curve"), L = 60, R = 1180, TOP = 20, BOT = 260, span = 151 - 60;
 const X = f => L + (f - 60) / span * (R - L), Y = n => BOT - n / 72 * (BOT - TOP);
-const fill = { tracked: "#FFD60A", occluded: "#F1EDE3", lost: "#DAD3C4", "in the gap": "#FFD60A", "wrong car": "#E8744A" };
+const fill = { tracked: "#ffda13", occluded: "#e4e1cf", lost: "#c9c7b8", "in the gap": "#ffda13", "wrong car": "#ff8a66" };
 let bands = PH.map(p => `<rect x="${X(p.from)}" y="${TOP}" width="${X(p.to + 1) - X(p.from)}" height="${BOT - TOP}" fill="${fill[p.name]}" opacity=".35"/>`).join("");
 let path = "M" + Array.from({ length: 92 }, (_, i) => `${X(60 + i)},${Y(visibleCount(60 + i))}`).join(" L");
-svg.innerHTML = bands + `<line x1="${L}" y1="${BOT}" x2="${R}" y2="${BOT}" stroke="#1C1B18"/><line x1="${L}" y1="${TOP}" x2="${L}" y2="${BOT}" stroke="#1C1B18"/>
-  <text x="${L - 8}" y="${Y(72) + 4}" text-anchor="end" font-family="JetBrains Mono" font-size="12" fill="#6B665C">72</text>
-  <text x="${L - 8}" y="${BOT + 4}" text-anchor="end" font-family="JetBrains Mono" font-size="12" fill="#6B665C">0</text>
-  <text x="${X(60)}" y="${BOT + 20}" font-family="JetBrains Mono" font-size="12" fill="#6B665C">frame 60</text>
-  <text x="${X(151)}" y="${BOT + 20}" text-anchor="end" font-family="JetBrains Mono" font-size="12" fill="#6B665C">151</text>
-  <path d="${path}" fill="none" stroke="#1C1B18" stroke-width="2"/>
-  <circle cx="${X(110)}" cy="${Y(72)}" r="16" fill="none" stroke="#E8744A" stroke-width="2"/>
-  <text x="${X(110) + 22}" y="${Y(72) + 4}" font-family="JetBrains Mono" font-size="12" fill="#E8744A">72 visible · 68 on the red car</text>
-  <circle id="dot" cx="${X(60)}" cy="${Y(72)}" r="6" fill="#FFD60A" stroke="#1C1B18" stroke-width="2"/>`;
+svg.innerHTML = bands + `<line x1="${L}" y1="${BOT}" x2="${R}" y2="${BOT}" stroke="#151510"/><line x1="${L}" y1="${TOP}" x2="${L}" y2="${BOT}" stroke="#151510"/>
+  <text x="${L - 8}" y="${Y(72) + 4}" text-anchor="end" font-size="12" fill="#5a5950">72</text>
+  <text x="${L - 8}" y="${BOT + 4}" text-anchor="end" font-size="12" fill="#5a5950">0</text>
+  <text x="${X(60)}" y="${BOT + 20}" font-size="12" fill="#5a5950">frame 60</text>
+  <text x="${X(151)}" y="${BOT + 20}" text-anchor="end" font-size="12" fill="#5a5950">151</text>
+  <path d="${path}" fill="none" stroke="#151510" stroke-width="2"/>
+  <circle cx="${X(110)}" cy="${Y(72)}" r="16" fill="none" stroke="#ff8a66" stroke-width="2"/>
+  <text x="${X(110) + 22}" y="${Y(72) + 4}" font-size="12" fill="#151510">72 visible · 68 on the red car</text>
+  <circle id="dot" cx="${X(60)}" cy="${Y(72)}" r="6" fill="#ffda13" stroke="#151510" stroke-width="2"/>`;
 
 function render(frame) {
   ctx.clearRect(0, 0, 960, 540); drawTrails(ctx, frame, sx, sy);
@@ -36,7 +36,7 @@ function render(frame) {
   // lens: 3x crop of the frame around the visible centroid (or the last tracked position), with the dots
   const last = cen || centroid(lastSeen(frame)) || [T.width / 2, T.height / 2];
   const cw = 180, ch = 180; // crop half-size in track px (360 px square → 340 px lens)
-  lctx.fillStyle = "#24221E"; lctx.fillRect(0, 0, 340, 340);
+  lctx.fillStyle = "#151510"; lctx.fillRect(0, 0, 340, 340);
   lctx.drawImage(v, (last[0] - cw) * sx, (last[1] - ch) * sy, cw * 2 * sx, ch * 2 * sy, 0, 0, 340, 340);
   lctx.save(); lctx.translate(-(last[0] - cw) * (340 / (cw * 2)), -(last[1] - ch) * (340 / (ch * 2))); lctx.scale(340 / (cw * 2), 340 / (ch * 2));
   drawTrails(lctx, frame, 1, 1, 12); lctx.restore();

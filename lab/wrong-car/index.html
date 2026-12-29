@@ -19,115 +19,80 @@
 <meta name="twitter:image" content="https://matthewvisher.com/assets/og/og-home.png">
 <link rel="icon" type="image/svg+xml" href="/assets/img/mark.svg">
 <script defer data-domain="matthewvisher.com" src="https://plausible.io/js/script.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --paper:#FAF8F3; --parchment:#F1EDE3; --ink:#1C1B18; --charcoal:#24221E; --hairline:#DAD3C4; --muted:#6B665C;
-    --lemon:#FFD60A; --gold:#6A5600; --rust:#E8744A; --on-dark:#F4F1EA; --muted-on-dark:#CFC9BC;
-    --font-sans:"Public Sans",system-ui,sans-serif; --font-serif:"Newsreader",Georgia,serif; --font-mono:"JetBrains Mono",ui-monospace,monospace;
-  }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  html, body { background:var(--paper); color:var(--ink); font:400 17px/1.47 var(--font-sans); }
-  .wrap { max-width:1200px; margin:0 auto; padding:48px 16px 80px; }
-  .back { display:inline-block; margin-bottom:24px; font:500 13px/1.4 var(--font-mono); color:var(--muted); text-decoration:none; }
-  .back:hover { color:var(--ink); }
-  .kicker { font:500 12px/1.4 var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--gold); }
-  h1 { font:500 clamp(30px,4.5vw,60px)/1.05 var(--font-serif); letter-spacing:-.02em; text-wrap:balance; margin:8px 0 12px; }
-  .dek { font:400 clamp(18px,2vw,24px)/1.3 var(--font-sans); color:var(--muted); max-width:62ch; text-wrap:pretty; }
-  .grid { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:24px; margin-top:32px; }
-  @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
-  .card { background:var(--paper); border:1px solid var(--hairline); border-radius:18px; padding:16px; }
-  .card--dark { background:var(--charcoal); color:var(--on-dark); border-color:var(--charcoal); }
-  .scene { position:relative; aspect-ratio:16/9; border-radius:11px; overflow:hidden; background:var(--charcoal); }
-  .scene video, .scene canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
-  .pill { position:absolute; left:12px; top:12px; font:500 13px/1 var(--font-mono); letter-spacing:.02em; padding:9px 12px; border-radius:999px; background:var(--lemon); color:var(--ink); }
-  .pill[data-state="lost"] { background:var(--charcoal); color:var(--on-dark); }
-  .pill[data-state="wrong car"] { background:var(--rust); color:var(--ink); }
-  .pill[data-state="occluded"] { background:var(--parchment); color:var(--ink); }
-  .dial { display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; margin-top:12px; font:400 13px/1.4 var(--font-mono); color:var(--muted); }
-  input[type=range] { width:100%; accent-color:var(--lemon); }
-  .readout { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
-  .stat { border:1px solid var(--hairline); border-radius:11px; padding:12px; }
-  .stat .lbl { font:400 12px/1.4 var(--font-mono); letter-spacing:.02em; color:var(--muted); }
-  .stat .val { font:500 40px/1.1 var(--font-serif); margin-top:4px; }
-  .stat .val small { font:400 17px/1 var(--font-sans); color:var(--muted); }
-  .gauge { height:10px; border-radius:999px; background:var(--parchment); margin-top:10px; overflow:hidden; }
-  .gauge i { display:block; height:100%; background:var(--lemon); width:0; }
-  .lens { aspect-ratio:1; width:100%; border-radius:11px; overflow:hidden; background:var(--charcoal); display:block; }
-  .steps { list-style:none; display:grid; gap:8px; margin-top:12px; }
-  .steps li { display:grid; grid-template-columns:28px 1fr auto; gap:10px; align-items:baseline; font-size:15px; padding:8px 10px; border-radius:11px; border:1px solid var(--hairline); }
-  .steps li b { font:500 13px/1 var(--font-mono); color:var(--muted); }
-  .steps li span:last-child { font:400 12px/1.4 var(--font-mono); color:var(--muted); }
-  .steps li.on { border-color:var(--ink); }
-  .steps li.on b { color:var(--gold); }
-  .curve-wrap { margin-top:24px; }
-  .curve-wrap h2, .receipt h2 { font:500 30px/1.2 var(--font-serif); margin-bottom:8px; }
-  .curve-wrap p, .receipt p { color:var(--muted); max-width:70ch; text-wrap:pretty; }
-  svg.curve { width:100%; height:auto; display:block; margin-top:12px; }
-  .receipt { margin-top:48px; }
-  .receipt .hd { display:flex; justify-content:space-between; font:400 12px/1.4 var(--font-mono); letter-spacing:.02em; color:var(--muted-on-dark); margin-bottom:8px; }
-  .receipt .hd .pin { color:var(--lemon); }
-  .receipt pre { font:400 13px/1.5 var(--font-mono); white-space:pre-wrap; color:var(--on-dark); }
-  .receipt mark { background:transparent; color:var(--lemon); font-weight:500; }
-  .receipt .lab { margin-top:16px; padding-top:12px; border-top:1px solid color-mix(in srgb, var(--on-dark) 20%, transparent); }
-  .receipt .lab .tag { font:400 12px/1.4 var(--font-mono); color:var(--muted-on-dark); }
-  .foot { margin-top:48px; font:400 12px/1.6 var(--font-mono); color:var(--muted); max-width:80ch; }
-</style>
+<link rel="stylesheet" href="/assets/css/site.css?v=20261229a">
+<link rel="stylesheet" href="/lab/wrong-car/wrong-car.css?v=20261229a">
 </head>
-<body>
-<main class="wrap">
-  <a class="back" href="/lab/">&larr; Lab · Matthew Visher</a>
-  <p class="kicker">Lab specimen · 2026-10-02</p>
-  <h1>72 visible, wrong car.</h1>
-  <p class="dek">Google DeepMind's TAPNext++ follows 72 points on a blue SUV from a single frame of my own camera. Turn the dial. Watch it hold through a pole, lose the SUV behind the trees, find it again in a gap, then put 68 of its 72 points on a red car going the other way.</p>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="grid">
-    <section class="card">
+  <header class="site-nav">
+    <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="16" cy="16" r="7" fill="currentColor"/><circle cx="24" cy="8" r="4" fill="var(--lemon)"/></svg>Matthew Visher</a>
+    <nav aria-label="Site"><a href="/lab/" aria-current="true">Lab</a><a href="/notes/">Notes</a><a href="/about/">About</a><a href="/Matthew-Visher-Resume.pdf">Résumé</a><a href="/contact/">Contact</a></nav>
+  </header>
+
+<main id="main">
+    <header class="article-head">
+      <div class="am-row"><a href="/lab/">← Lab</a><span class="am-no">07 / 07</span></div>
+      <p class="article-kicker">Lab specimen · 2026-10-02</p>
+      <h1 class="article-title">72 visible, wrong car.</h1>
+      <p class="article-dek">Google DeepMind's TAPNext++ follows 72 points on a blue SUV from a single frame of my own camera. Turn the dial. Watch it hold through a pole, lose the SUV behind the trees, find it again in a gap, then put 68 of its 72 points on a red car going the other way.</p>
+      <dl class="lab-meta">
+        <div><dt>Type</dt><dd>Experiment</dd></div>
+        <div><dt>Status</dt><dd>Live · runs in your browser</dd></div>
+        <div><dt>Updated</dt><dd>Oct 2026</dd></div>
+        <div><dt>Source</dt><dd><a href="/lab/wrong-car/specimen.js">specimen.js</a>, printed below</dd></div>
+        <div><dt>Tracker</dt><dd>TAPNext++ · Apache-2.0</dd></div>
+      </dl>
+      <nav class="quick" aria-label="All projects"><a href="/lab/edgeproof/">EdgeProof</a><a href="/lab/aar/">Agent Action Receipts</a><a href="/lab/onvif-mcp/">onvif-mcp</a><a href="/lab/camspec/">camspec</a><a href="/lab/commissioning-walk/">Commissioning Walk</a><a href="/lab/window/">The Window</a><a href="/lab/wrong-car/" aria-current="page">72 Visible, Wrong Car</a></nav>
+    </header>
+
+  <div class="wc-grid">
+    <section>
       <div class="scene">
         <video id="v" src="seg-540-intra.mp4" muted playsinline preload="auto"></video>
         <canvas id="c" width="960" height="540"></canvas>
         <div class="pill" id="pill" data-state="tracked">1 · TRACKED</div>
       </div>
       <div class="dial">
-        <span>frame</span>
+        <span class="micro">frame</span>
         <input id="dial" type="range" min="60" max="151" value="60" step="1" aria-label="frame">
         <span id="fno">60</span>
       </div>
       <div class="readout">
         <div class="stat">
-          <div class="lbl">visible points</div>
+          <div class="micro">visible points</div>
           <div class="val"><span id="vis">72</span><small> / 72</small></div>
-          <div class="gauge"><i id="gauge"></i></div>
+          <div class="wc-gauge"><i id="gauge"></i></div>
         </div>
         <div class="stat">
-          <div class="lbl">centroid of visible points</div>
-          <div class="val" id="cen" style="font-size:24px">x 1000 · y 554</div>
-          <div class="lbl" id="lane" style="margin-top:8px">on the blue SUV, near lane, moving right</div>
+          <div class="micro">centroid of visible points</div>
+          <div class="val" id="cen">x 1000 · y 554</div>
+          <div id="lane">on the blue SUV, near lane, moving right</div>
         </div>
       </div>
     </section>
-    <aside class="card">
+    <aside>
       <canvas id="lens" class="lens" width="340" height="340" aria-label="close-up of the visible points"></canvas>
       <ol class="steps" id="steps"></ol>
     </aside>
   </div>
 
-  <section class="curve-wrap">
+  <section class="wc-text">
     <h2>The curve gives it away</h2>
     <p>Visible points per frame. Behind the trees the count drops to a handful, then flickers back, up to 13 points on the SUV where it shows between the trees. Then it climbs to 72 of 72. Sixty-eight of those are on a red car in the far lane going the other way. The other four are grid points sitting on the road.</p>
     <svg class="curve" id="curve" viewBox="0 0 1200 300" role="img" aria-label="visible points per frame"></svg>
   </section>
 
-  <section class="receipt card card--dark">
-    <h2 style="color:var(--on-dark)">Receipt</h2>
-    <p style="color:var(--muted-on-dark)">The functions below are the ones drawing this page, printed from the running code. The phase pill is computed by the state machine, not placed by hand.</p>
-    <div class="hd" style="margin-top:16px"><span>tapnext-trail / specimen / <b>specimen.js</b></span><span class="pin" id="pin">@ 54eb839</span></div>
+  <section class="wc-text">
+    <h2>Receipt</h2>
+    <p>The functions below are the ones drawing this page, printed from the running code. The phase pill is computed by the state machine, not placed by hand.</p>
+    <div class="receipt">
+    <div class="hd micro"><span>tapnext-trail / specimen / <b>specimen.js</b></span><span class="pin" id="pin">@ 54eb839</span></div>
     <pre id="src"></pre>
     <div class="lab">
-      <div class="tag">track.py · stdout, verbatim</div>
+      <div class="tag micro">track.py · stdout, verbatim</div>
       <pre>72 points x 152 frames in 6.3s on mps -&gt; tracks-blue.json</pre>
-      <div class="tag" style="margin-top:8px">node verify.mjs · stdout, verbatim</div>
+      <div class="tag micro">node verify.mjs · stdout, verbatim</div>
       <pre id="verify">tracked    60-69  (10 frames)
 occluded   70-73  (4 frames)
 lost       74-82  (9 frames)
@@ -139,12 +104,23 @@ wrong car  104-132  (29 frames)
 lost       133-151  (19 frames)
 second peak [ 110, 72 ] centroid [ 1125, 467, 72 ]</pre>
     </div>
+    </div>
+    <p class="wc-foot">Footage: AXIS Q6358-LE on my own LAN, 2026-10-02, 1080p25 over RTSP, six-second cut; the camera's own analytics border is burned into the stream. Model: TAPNext++ PyTorch checkpoint (google-deepmind/tapnet @ 730cda1, Apache-2.0) on Apple MPS, 72 query points in a 12×6 grid on frame 60, tracked online one frame at a time. Trails draw only across consecutive frames the model marked visible. Derived data: the phase ranges and centroids are computed from the exported tracks by the printed functions.</p>
   </section>
 
-  <p class="foot">Footage: AXIS Q6358-LE on my own LAN, 2026-10-02, 1080p25 over RTSP, six-second cut; the camera's own analytics border is burned into the stream. Model: TAPNext++ PyTorch checkpoint (google-deepmind/tapnet @ 730cda1, Apache-2.0) on Apple MPS, 72 query points in a 12×6 grid on frame 60, tracked online one frame at a time. Trails draw only across consecutive frames the model marked visible. Derived data: the phase ranges and centroids are computed from the exported tracks by the printed functions.</p>
+    <nav class="article-nav" aria-label="Lab">
+      <a rel="prev" href="/lab/window/"><small>Previous</small>The Window</a>
+    </nav>
+    <div class="article-signoff">Matthew Visher · <a href="mailto:hello@matthewvisher.com">hello@matthewvisher.com</a> · <a href="/">matthewvisher.com</a></div>
 </main>
+
+  <footer class="foot">
+    <div class="foot__top"><a class="foot__cta" href="/contact/">Get in touch</a><a href="#top">Back to top ↑</a></div>
+    <nav class="foot__links" aria-label="Elsewhere"><a href="https://github.com/oneshot2001">GitHub</a><a href="https://www.linkedin.com/in/matthew-visher-6b4692a8/">LinkedIn</a><a href="https://x.com/MatthewVisher">X</a><a href="mailto:hello@matthewvisher.com">Email</a></nav>
+    <p class="foot__legal">© 2026 Matthew Visher. Views and projects are my own and do not represent my employer.</p>
+  </footer>
 <script src="tracks.js"></script>
 <script src="specimen.js"></script>
-<script src="main.js"></script>
+<script src="main.js?v=20261229a"></script>
 </body>
 </html>
