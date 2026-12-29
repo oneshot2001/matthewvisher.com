@@ -32,7 +32,7 @@ Inside a specimen, lemon = verified and rust = denied. Never swap them.
 ## Type
 
 Arial/Helvetica, from the reader's device; mono labels from `--mono`. No web fonts, no font request.
-(`lab/window/fonts/` stays: `scripts/og-note.py` draws the link-preview cards with it.)
+(`scripts/og-note.py` draws the note preview cards in this look and uses `lab/window/fonts/jetbrains-mono.woff2` for the labels. `assets/og/og-home.png` and `og-notes.png` were made by hand in the same style.)
 
 - Page title `.head h1` `clamp(56px, 9.1vw, 176px)` / .88 / −.08em. Article title `clamp(46px, 7.2vw, 136px)` / .92, ≤19ch.
 - Section title `clamp(38px, 5vw, 90px)` / 1 / −.07em. Row title `clamp(25px, 2.25vw, 44px)`.

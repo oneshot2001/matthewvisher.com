@@ -6,7 +6,7 @@
   uv run --with playwright python3 scripts/og-note.py 22 --page /tmp/publish-note-dryrun.html   (render before publishing)
 
 Reads the title and long date from the published notes/no-NN/index.html, lays them out in the
-og-notes.png register (double rule, mono eyebrow, Newsreader headline) with the site's own font files (inlined),
+site's lemon page-head look (Arial headline, mono labels in the inlined JetBrains Mono),
 and shrinks the headline until it fits three lines. Playwright's Chromium only; headless Chrome is guard-blocked.
 """
 import base64, html, pathlib, re, sys
@@ -17,28 +17,23 @@ FONT = lambda n: "data:font/woff2;base64," + base64.b64encode((SITE/f"lab/window
 E = lambda s: html.escape(s, quote=False)
 
 CARD = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-@font-face { font-family: Newsreader; src: url({newsreader}) format("woff2"); font-weight: 200 800; }
-@font-face { font-family: "Public Sans"; src: url({public-sans}) format("woff2"); font-weight: 100 900; }
 @font-face { font-family: "JetBrains Mono"; src: url({jetbrains-mono}) format("woff2"); font-weight: 100 800; }
-html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #FAF8F3; color: #1C1B18; }
-.rule { position: absolute; left: 72px; right: 72px; top: 64px; height: 6px; background: #1C1B18; }
-.rule + .rule { top: 74px; height: 1px; }
-.eyebrow { position: absolute; left: 72px; top: 112px; margin: 0; font: 500 16px/22px "JetBrains Mono"; letter-spacing: .14em; text-transform: uppercase; }
-.eyebrow i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #FFD60A; margin-right: 14px; vertical-align: -1px; }
-h1 { position: absolute; left: 72px; top: 156px; width: 1000px; margin: 0; font-family: Newsreader; font-weight: 600; line-height: 1.04; letter-spacing: -.012em; font-optical-sizing: auto; text-wrap: balance; }
-.by { position: absolute; left: 72px; top: 466px; margin: 0; font: 400 22px/28px "Public Sans"; }
-.foot { position: absolute; left: 72px; top: 538px; margin: 0; font: 400 18px/24px "JetBrains Mono"; }
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #ffda13; color: #151510; font-family: Arial, Helvetica, sans-serif; }
+.top, .bottom { position: absolute; left: 64px; right: 64px; display: flex; justify-content: space-between; align-items: center; }
+.top { top: 40px; padding-bottom: 28px; border-bottom: 2px solid; }
+.bottom { bottom: 44px; padding-top: 26px; border-top: 2px solid; }
+.name { display: flex; align-items: center; gap: 14px; font-size: 34px; font-weight: bold; letter-spacing: -.055em; }
+.micro { font: 700 20px/1 "JetBrains Mono"; letter-spacing: .06em; text-transform: uppercase; }
+h1 { position: absolute; left: 60px; top: 324px; transform: translateY(-50%); width: 1080px; margin: 0; font-weight: bold; line-height: .94; letter-spacing: -.07em; text-wrap: balance; }
 </style></head><body>
-<div class="rule"></div><div class="rule"></div>
-<p class="eyebrow"><i></i>Notes from the Field &middot; No. {nn}</p>
+<div class="top"><span class="name"><svg width="38" height="38" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="16" cy="16" r="7" fill="currentColor"/><circle cx="24" cy="8" r="4" fill="#ffda13"/></svg>Matthew Visher</span><span class="micro">No. {nn}</span></div>
 <h1>{title}</h1>
-<p class="by">Matthew Visher &middot; {date}</p>
-<p class="foot">matthewvisher.com/notes/no-{nn}</p>
+<div class="bottom micro"><span>Notes from the Field</span><span>{date}</span></div>
 </body></html>"""
 
 FIT = """() => { const h = document.querySelector('h1');
-  for (let px = 84; px >= 44; px -= 2) { h.style.fontSize = px + 'px';
-    if (h.getBoundingClientRect().height <= 3 * px * 1.04 + 2 && h.scrollWidth <= 1000) return px; }
+  for (let px = 148; px >= 44; px -= 2) { h.style.fontSize = px + 'px';
+    if (h.getBoundingClientRect().height <= 3 * px * .94 + 2 && h.getBoundingClientRect().height <= 330 && h.scrollWidth <= 1080) return px; }
   return 0; }"""
 
 def fields(no, page_path=None):
@@ -61,7 +56,7 @@ def main():
         b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1200, "height": 630})
         for no in nos:
             title, date = fields(no, page)
-            slots = {"newsreader": FONT("newsreader"), "public-sans": FONT("public-sans"), "jetbrains-mono": FONT("jetbrains-mono"),
+            slots = {"jetbrains-mono": FONT("jetbrains-mono"),
                      "nn": f"{no:02d}", "title": E(title), "date": date}
             pg.set_content(re.sub(r"\{([a-z-]+)\}", lambda m: slots.get(m.group(1), m.group(0)), CARD))  # one pass: inserted text is never re-substituted
             pg.evaluate("document.fonts.ready.then(() => true)")
